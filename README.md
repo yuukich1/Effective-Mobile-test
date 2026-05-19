@@ -1,6 +1,4 @@
-# Effective Mobile Test API
-
-## ��� Описание проекта
+##  Описание проекта
 
 Это примерный backend-сервис на FastAPI с архитектурой "слои + unit of work".
 Цель: реализовать управление пользователями, постами, аутентификацию/авторизацию с JWT.
@@ -15,7 +13,7 @@
 - `src/core/` — конфигурация и безопасность
 - `tests/` — тесты для домена и HTTP API
 
-## ��� Запуск
+##  Запуск
 
 1. Установите зависимости (Poetry ожидается):
    ```bash
@@ -28,7 +26,7 @@
 3. Откройте Swagger UI:
    `http://localhost:8000/docs`
 
-## ��� Аутентификация и авторизация
+##  Аутентификация и авторизация
 
 Центр `AuthService` в `src/appliocation/auth.py` реализует:
 - `login` — проверка email/password + `is_active`.
@@ -56,7 +54,7 @@ Payload токена:
 - `UserDep` — `AuthService().get_user_by_jwt` (все авторизованные пользователи)
 - `AdminDep` — `AuthService().get_admin_by_jwt` (только администраторы)
 
-## ��� Схема управления доступом (Access Control)
+##  Схема управления доступом (Access Control)
 
 1. `Authorization: Bearer <access_token>` в заголовке.
 2. В соответствующих эндпойнтах (`/users/me`, `/posts`, `/users/`, `/users/patch`) передаётся `UserDep` или `AdminDep`.
@@ -79,7 +77,7 @@ Payload токена:
 - `admin`:
   - может выполнять специальные операции, защищённые через `AdminDep`
 
-## ��� Роуты API
+##  Роуты API
 
 ### Auth
 - `POST /auth/login` (form data `email`, `password`) -> access/refresh
@@ -99,7 +97,7 @@ Payload токена:
 - `GET /posts/{id}`
 - `DELETE /posts/{id}` (user, проверка в сервисе)
 
-## ��� Тесты
+##  Тесты
 
 Файлы:
 - `tests/test_http_user.py`
@@ -112,7 +110,7 @@ Payload токена:
 poetry run pytest -q
 ```
 
-## ��� Советы по безопасности
+##  Советы по безопасности
 
 - Секрет JWT хранить во внешних переменных (`.env`), а не в репозитории.
 - Хэшировать пароли (в `src/core/security.py` уже используется `verify_password`).
